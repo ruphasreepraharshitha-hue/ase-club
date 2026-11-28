@@ -44,7 +44,7 @@
       flex-direction: column;
     }
 
-    /* Scroll Progress Bar with Glow */
+    /* Scroll Progress Bar */
     #scroll-progress {
       position: fixed;
       top: 0;
@@ -64,7 +64,7 @@
       100% { background-position: 200% 50%; }
     }
 
-    /* Subtle Ambient Floating Bubbles */
+    /* Ambient Floating Bubbles */
     .ambient-bubbles {
       position: fixed;
       inset: 0;
@@ -84,16 +84,15 @@
 
     @keyframes floatBubble {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(20px, -25px) scale(1.05); }
       100% { transform: translate(35px, -45px) scale(1.1); }
     }
 
-    /* Sticky Header & Navigation */
+    /* Sticky Header */
     header {
       position: sticky;
       top: 0;
       height: var(--nav-height);
-      background: rgba(6, 9, 19, 0.82);
+      background: rgba(6, 9, 19, 0.85);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-glass);
       z-index: 900;
@@ -127,11 +126,10 @@
       color: #060913;
       font-size: 1rem;
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .brand:hover .brand-badge {
       transform: rotate(-6deg) scale(1.08);
-      box-shadow: 0 0 26px rgba(56, 189, 248, 0.65);
     }
     .brand-text span {
       display: block;
@@ -162,12 +160,9 @@
       padding: 8px 4px;
       position: relative;
       text-decoration: none;
-      transition: color 0.2s ease, transform 0.2s ease;
+      transition: color 0.2s ease;
     }
-    .nav-link:hover {
-      color: var(--text-primary);
-      transform: translateY(-1px);
-    }
+    .nav-link:hover,
     .nav-link.active {
       color: var(--text-primary);
     }
@@ -181,11 +176,6 @@
       background: var(--accent-cyan);
       box-shadow: 0 0 10px var(--accent-cyan);
       border-radius: 2px;
-      animation: tabGlow 0.3s ease forwards;
-    }
-    @keyframes tabGlow {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
     }
 
     .mobile-toggle {
@@ -198,7 +188,6 @@
       cursor: pointer;
       font-size: 1.1rem;
     }
-
     .mobile-menu {
       display: none;
       flex-direction: column;
@@ -211,7 +200,7 @@
       display: flex;
     }
 
-    /* Animated Futuristic Buttons */
+    /* Buttons */
     .btn {
       position: relative;
       overflow: hidden;
@@ -261,10 +250,9 @@
       border-color: var(--accent-cyan);
       background: var(--bg-surface-hover);
       transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.18);
     }
 
-    /* Interactive Cursor-Tracking Glass Cards */
+    /* Cursor-Tracking Glass Cards */
     .glass-card {
       position: relative;
       overflow: hidden;
@@ -297,7 +285,7 @@
       box-shadow: 0 16px 36px rgba(2, 6, 23, 0.7), 0 0 24px rgba(56, 189, 248, 0.16);
     }
 
-    /* Scroll-Reveal Animation Classes */
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -308,7 +296,6 @@
       transform: translateY(0);
     }
 
-    /* Layout Container */
     main {
       position: relative;
       z-index: 1;
@@ -344,7 +331,6 @@
       font-size: clamp(1.75rem, 3vw, 2.35rem);
     }
 
-    /* Page Views */
     .page-view {
       display: none;
     }
@@ -398,11 +384,6 @@
       border-radius: 20px;
       border: 1px solid rgba(56, 189, 248, 0.2);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      animation: heroEntrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes heroEntrance {
-      from { opacity: 0; transform: translateY(24px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .hero-subtitle {
       color: var(--accent-cyan);
@@ -435,6 +416,11 @@
     }
 
     /* Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -446,7 +432,7 @@
       gap: 24px;
     }
 
-    /* B. Announcements */
+    /* Badges & Cards */
     .meta-row {
       display: flex;
       align-items: center;
@@ -473,6 +459,26 @@
     .card-desc {
       color: var(--text-secondary);
       font-size: 0.94rem;
+    }
+
+    /* Verified Stats Row in About Preview */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .stat-box strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      color: var(--accent-cyan);
+    }
+    .stat-box span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
     }
 
     /* C. About Preview */
@@ -514,8 +520,6 @@
       grid-template-columns: 1.25fr 1fr;
       gap: 32px;
       align-items: center;
-      position: relative;
-      overflow: hidden;
     }
     .isolve-visual {
       min-height: 240px;
@@ -528,12 +532,6 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      position: relative;
-      animation: pulseGlow 4s ease-in-out infinite alternate;
-    }
-    @keyframes pulseGlow {
-      0% { box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.1), 0 0 15px rgba(56, 189, 248, 0.08); }
-      100% { box-shadow: inset 0 0 36px rgba(129, 140, 248, 0.25), 0 0 28px rgba(56, 189, 248, 0.22); }
     }
     .isolve-highlights {
       display: flex;
@@ -548,11 +546,6 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 0.85rem;
       color: var(--text-primary);
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .highlight-chip:hover {
-      border-color: var(--accent-cyan);
-      transform: translateY(-2px);
     }
 
     /* F. Join CTA */
@@ -562,7 +555,6 @@
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.75), rgba(6, 9, 19, 0.95));
       border: 1px solid var(--border-glow);
       border-radius: 20px;
-      box-shadow: 0 0 40px rgba(56, 189, 248, 0.08);
     }
     .cta-box p {
       max-width: 600px;
@@ -570,7 +562,7 @@
       color: var(--text-secondary);
     }
 
-    /* About Page Specifics */
+    /* ==================== TEAM & PHOTO AVATAR CARDS ==================== */
     .domain-tag {
       display: inline-block;
       margin-bottom: 12px;
@@ -579,15 +571,123 @@
       font-weight: 700;
       font-size: 1.05rem;
     }
-    .member-item {
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-glass);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+    }
+
+    .profile-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .avatar-ring {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
+      position: relative;
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0b1224;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-initials {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.04em;
+    }
+    .profile-name {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .profile-role {
+      color: var(--accent-cyan);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .profile-meta {
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+
+    /* Domain roster card */
+    .domain-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .domain-member-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       padding: 10px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.92rem;
     }
-    .member-item:last-child {
+    .domain-member-row:last-child {
       border-bottom: none;
+    }
+    .mini-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+    .mini-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     /* Footer */
@@ -624,12 +724,11 @@
       cursor: pointer;
       text-align: left;
       padding: 0;
-      transition: color 0.2s ease, transform 0.2s ease;
+      transition: color 0.2s ease;
     }
     .footer-links a:hover,
     .footer-links button:hover {
       color: var(--accent-cyan);
-      transform: translateX(3px);
     }
     .footer-bottom {
       max-width: 1200px;
@@ -648,6 +747,9 @@
       .about-preview-card,
       .isolve-banner,
       .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-strip {
         grid-template-columns: 1fr;
       }
     }
@@ -676,7 +778,7 @@
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
         <button class="nav-link active" data-target="home" onclick="switchPage('home')">Home</button>
-        <button class="nav-link" data-target="about" onclick="switchPage('about')">About</button>
+        <button class="nav-link" data-target="about" onclick="switchPage('about')">About & Team</button>
         <a class="nav-link" href="#isolve-section" onclick="navigateToSection('home', 'isolve-section')">I-Solve</a>
         <a class="nav-link" href="#join-section" onclick="navigateToSection('home', 'join-section')">Join Us</a>
       </nav>
@@ -686,7 +788,7 @@
 
     <div id="mobile-menu" class="mobile-menu">
       <button class="nav-link active" data-target="home" onclick="switchPage('home'); toggleMobileMenu()">Home</button>
-      <button class="nav-link" data-target="about" onclick="switchPage('about'); toggleMobileMenu()">About</button>
+      <button class="nav-link" data-target="about" onclick="switchPage('about'); toggleMobileMenu()">About & Team</button>
       <a class="nav-link" href="#isolve-section" onclick="navigateToSection('home', 'isolve-section'); toggleMobileMenu()">I-Solve</a>
       <a class="nav-link" href="#join-section" onclick="navigateToSection('home', 'join-section'); toggleMobileMenu()">Join Us</a>
     </div>
@@ -730,7 +832,7 @@
               <span class="date-text">October 2026</span>
             </div>
             <h3 class="card-title">Core Domain Recruitment Drive</h3>
-            <p class="card-desc">Applications are open across Technical, Research, Design, PR & Marketing, and Social Media domains for ISE students.</p>
+            <p class="card-desc">Applications are open across Technical, Research, Design, PR & Marketing, and Social Media domains for NMIT students.</p>
           </article>
 
           <article class="glass-card">
@@ -738,8 +840,8 @@
               <span class="badge">Flagship</span>
               <span class="date-text">Upcoming Edition</span>
             </div>
-            <h3 class="card-title">I-Solve Preparations Underway</h3>
-            <p class="card-desc">Problem statement curation and industry mentorship tracks are being finalized for our annual flagship engineering challenge.</p>
+            <h3 class="card-title">I-Solve Hackathon Preparations</h3>
+            <p class="card-desc">Problem statement curation and mentorship tracks are underway for our annual flagship engineering hackathon.</p>
           </article>
 
           <article class="glass-card">
@@ -768,16 +870,35 @@
           <div>
             <span class="section-kicker">Who We Are</span>
             <h2 style="margin-bottom: 16px;">Bridging Classroom Theory & Production Engineering</h2>
-            <p class="card-desc" style="margin-bottom: 24px;">
-              Advanced Software Engineering (ASE) is the student-driven technical club of the Department of Information Science and Engineering at NMIT. We bring together builders, researchers, and designers to architect real-world software, host technical hackathons, and cultivate strong engineering practices.
+            <p class="card-desc">
+              Advanced Software Engineering (ASE) is the student-driven technical community of the Department of Information Science and Engineering at NMIT. We bring together builders, researchers, and designers to architect real-world software, host technical hackathons, and cultivate strong engineering practices.
             </p>
-            <button class="btn btn-primary" onclick="switchPage('about')">Explore Full About & Team →</button>
+
+            <div class="stats-strip">
+              <div class="stat-box">
+                <strong>63</strong>
+                <span>Student Team Members</span>
+              </div>
+              <div class="stat-box">
+                <strong>5</strong>
+                <span>Specialized Domains</span>
+              </div>
+              <div class="stat-box">
+                <strong>I-Solve</strong>
+                <span>Flagship Hackathon</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <button class="btn btn-primary" onclick="switchPage('about')">Meet the Team & Domains →</button>
+            </div>
           </div>
 
           <ul class="pillar-list">
-            <li><strong>Engineering Culture:</strong> Clean architecture, version control discipline, and collaborative code reviews.</li>
-            <li><strong>Applied Research:</strong> Exploring scalable systems, AI/ML workflows, and modern web infrastructure.</li>
-            <li><strong>Community & Flagships:</strong> Organizing technical workshops, ideathons, and I-Solve for student innovators.</li>
+            <li><strong>Hands-On Learning:</strong> Practical workshops, real codebases, and peer code reviews.</li>
+            <li><strong>Room to Explore:</strong> Cross-domain collaboration across Technical, Research, and Design tracks.</li>
+            <li><strong>Teamwork & Innovation:</strong> Turning ideas into working software prototypes through hackathons.</li>
+            <li><strong>Student Leadership:</strong> Empowering student leads to organize campus-wide technical initiatives.</li>
           </ul>
         </div>
       </section>
@@ -786,10 +907,10 @@
       <section class="section reveal" id="isolve-section">
         <div class="isolve-banner">
           <div>
-            <span class="section-kicker">Flagship Event</span>
+            <span class="section-kicker">Flagship Hackathon</span>
             <h2 style="margin-bottom: 14px;">I-Solve Engineering Challenge</h2>
             <p class="card-desc">
-              I-Solve is ASE’s premier problem-solving and software prototyping showcase where student teams tackle real-world technical challenges under tight architectural and usability constraints.
+              I-Solve brings student participants together to understand real-world challenges and develop technology-based solutions through teamwork, rapid prototyping, and software innovation.
             </p>
             <div class="isolve-highlights">
               <span class="highlight-chip">Real-World Problem Tracks</span>
@@ -804,7 +925,7 @@
               I-SOLVE
             </div>
             <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 280px;">
-              Department of Information Science & Engineering • NMIT Flagship Showcase
+              Department of Information Science & Engineering • NMIT Flagship Hackathon
             </p>
           </div>
         </div>
@@ -822,10 +943,10 @@
         <div class="grid-3">
           <article class="glass-card">
             <div class="meta-row">
-              <span class="badge">Ideathon</span>
+              <span class="badge">Hackathon</span>
               <span class="date-text">Date to be announced</span>
             </div>
-            <h3 class="card-title">I-Solve Flagship Edition</h3>
+            <h3 class="card-title">I-Solve Flagship Hackathon</h3>
             <p class="card-desc" style="margin-bottom: 18px;">Multi-round software engineering and rapid prototyping competition hosted by ASE, ISE Department.</p>
             <a href="#join-section" class="nav-link" style="color: var(--accent-cyan); font-weight: 600;">Register Interest →</a>
           </article>
@@ -858,7 +979,7 @@
           <span class="section-kicker">Get Involved</span>
           <h2>Ready to Build With ASE?</h2>
           <p>
-            Whether you write code, design interfaces, research emerging systems, or organize campus-wide tech events, there is a place for you in the Department of ISE's software engineering community.
+            Pick a domain, share what you love building, and join our 63-member student community in the Department of Information Science & Engineering at NMIT.
           </p>
           <a href="https://forms.gle/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             Apply via Official Registration Form ↗
@@ -867,7 +988,7 @@
       </section>
     </div>
 
-    <!-- ==================== ABOUT VIEW ==================== -->
+    <!-- ==================== ABOUT & TEAM VIEW ==================== -->
     <div id="view-about" class="page-view">
       <section class="section">
         <div class="section-header">
@@ -878,88 +999,58 @@
           <button class="btn btn-secondary" onclick="switchPage('home')">← Back to Home</button>
         </div>
 
-        <div class="grid-3" style="margin-bottom: 56px;">
+        <div class="grid-3" style="margin-bottom: 64px;">
           <div class="glass-card">
             <span class="domain-tag">Vision</span>
             <p class="card-desc">
-              To cultivate a self-sustaining community of student software engineers at NMIT capable of designing resilient, scalable, and impactful technology systems.
+              To build an active and collaborative student tech community at NMIT that promotes excellence, innovation, and continuous learning.
             </p>
           </div>
           <div class="glass-card">
             <span class="domain-tag">Mission</span>
             <p class="card-desc">
-              To empower students through hands-on project development, peer-led technical mentorship, applied research, and flagship engineering events like I-Solve.
+              To provide students with opportunities to learn trending technologies, gain practical experience, collaborate across domains, and participate in meaningful technical activities.
             </p>
           </div>
           <div class="glass-card">
             <span class="domain-tag">Objectives</span>
             <p class="card-desc">
-              Bridge academic foundations with industry software practices, foster cross-domain collaboration, and encourage open-source contributions across ISE.
+              Bridge academic foundations with real-world software practices, foster cross-domain teamwork, and deliver flagship events like I-Solve.
             </p>
           </div>
         </div>
 
-        <!-- Faculty Coordinators -->
+        <!-- Faculty Coordinator & Core Leadership (With Photo Slots + Monogram Fallback) -->
         <div class="section-header">
           <div>
-            <span class="section-kicker">Guidance</span>
-            <h2>Faculty Coordinators</h2>
-          </div>
-        </div>
-        <div class="grid-2" style="margin-bottom: 56px;">
-          <div class="glass-card">
-            <h3 class="card-title">Faculty Coordinator — Dept. of ISE</h3>
-            <p class="card-desc">Department of Information Science and Engineering, Nitte Meenakshi Institute of Technology (NMIT), Bengaluru.</p>
-          </div>
-          <div class="glass-card">
-            <h3 class="card-title">Co-Coordinator — Dept. of ISE</h3>
-            <p class="card-desc">Department of Information Science and Engineering, Nitte Meenakshi Institute of Technology (NMIT), Bengaluru.</p>
+            <span class="section-kicker">Faculty & Core Leadership</span>
+            <h2>The People Running ASE</h2>
           </div>
         </div>
 
-        <!-- Student Team Grouped by Domains -->
+        <div class="grid-4" style="margin-bottom: 64px;" id="leadership-grid">
+          <!-- Cards populated cleanly from the TEAM_DATA array in JS -->
+        </div>
+
+        <!-- Student Team Grouped by Domains (With Domain Filter + Photo Slots) -->
         <div class="section-header">
           <div>
-            <span class="section-kicker">Leadership & Operations</span>
+            <span class="section-kicker">63-Member Student Community</span>
             <h2>Student Team by Domains</h2>
           </div>
         </div>
 
-        <div class="grid-3">
-          <div class="glass-card">
-            <span class="domain-tag">Technical Domain</span>
-            <p class="card-desc" style="margin-bottom: 14px;">Architects club web platforms, hackathon infrastructure, and developer workshops.</p>
-            <div class="member-item"><span>Technical Lead</span><span class="date-text">Core Team</span></div>
-            <div class="member-item"><span>Systems & Web Developers</span><span class="date-text">Members</span></div>
-          </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter team by domain">
+          <button class="filter-btn active" onclick="filterDomains('all', this)">All Domains</button>
+          <button class="filter-btn" onclick="filterDomains('technical', this)">Technical</button>
+          <button class="filter-btn" onclick="filterDomains('research', this)">Research</button>
+          <button class="filter-btn" onclick="filterDomains('design', this)">Design</button>
+          <button class="filter-btn" onclick="filterDomains('pr', this)">PR & Marketing</button>
+          <button class="filter-btn" onclick="filterDomains('social', this)">Social Media</button>
+        </div>
 
-          <div class="glass-card">
-            <span class="domain-tag">Research Domain</span>
-            <p class="card-desc" style="margin-bottom: 14px;">Curates problem statements, technical documentation, and applied computing study tracks.</p>
-            <div class="member-item"><span>Research Lead</span><span class="date-text">Core Team</span></div>
-            <div class="member-item"><span>Research Associates</span><span class="date-text">Members</span></div>
-          </div>
-
-          <div class="glass-card">
-            <span class="domain-tag">Design Domain</span>
-            <p class="card-desc" style="margin-bottom: 14px;">Crafts UI/UX systems, visual identity, event posters, and digital assets.</p>
-            <div class="member-item"><span>Design Lead</span><span class="date-text">Core Team</span></div>
-            <div class="member-item"><span>UI/UX & Visual Designers</span><span class="date-text">Members</span></div>
-          </div>
-
-          <div class="glass-card">
-            <span class="domain-tag">PR & Marketing</span>
-            <p class="card-desc" style="margin-bottom: 14px;">Manages sponsorships, speaker outreach, campus promotions, and external relations.</p>
-            <div class="member-item"><span>PR & Sponsorship Lead</span><span class="date-text">Core Team</span></div>
-            <div class="member-item"><span>Outreach Coordinators</span><span class="date-text">Members</span></div>
-          </div>
-
-          <div class="glass-card">
-            <span class="domain-tag">Social Media</span>
-            <p class="card-desc" style="margin-bottom: 14px;">Drives digital storytelling, event coverage, and community engagement across platforms.</p>
-            <div class="member-item"><span>Social Media Lead</span><span class="date-text">Core Team</span></div>
-            <div class="member-item"><span>Content & Media Team</span><span class="date-text">Members</span></div>
-          </div>
+        <div class="grid-3" id="domains-grid">
+          <!-- Domain cards populated cleanly from DOMAINS_DATA in JS -->
         </div>
       </section>
     </div>
@@ -977,7 +1068,7 @@
           </div>
         </div>
         <p class="card-desc" style="max-width: 360px;">
-          Crafting Scalable Code, Engineering Future Systems. Official student technical club at Nitte Meenakshi Institute of Technology, Bengaluru.
+          Crafting Scalable Code, Engineering Future Systems. Official student technical club at Nitte Meenakshi Institute of Technology, Bengaluru, Karnataka.
         </p>
       </div>
 
@@ -994,9 +1085,9 @@
       <div>
         <h3 style="font-size: 1rem;">Connect</h3>
         <ul class="footer-links">
-          <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub Organization</a></li>
-          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.instagram.com/ase.nmit/" target="_blank" rel="noopener noreferrer">Instagram (@ase.nmit)</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">ASE NMIT on LinkedIn</a></li>
+          <li><a href="https://github.com/ruphasreepraharshitha-hue/ase-club" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
         </ul>
       </div>
     </div>
@@ -1008,29 +1099,175 @@
   </footer>
 
   <script>
+    // =========================================================================
+    // TEAM & DOMAIN DATA (Add photos in an `images/` folder matching `photo`)
+    // =========================================================================
+    const LEADERSHIP_DATA = [
+      {
+        name: "Deepika K M",
+        initials: "DM",
+        role: "Faculty Coordinator",
+        meta: "Dept. of ISE, NMIT",
+        photo: "images/deepika-km.jpg"
+      },
+      {
+        name: "Akshat Shaurya",
+        initials: "AS",
+        role: "President & Media Lead",
+        meta: "ISE, Year 3",
+        photo: "images/akshat-shaurya.jpg"
+      },
+      {
+        name: "Sraya Dutta",
+        initials: "SD",
+        role: "Vice President",
+        meta: "CSE, Year 3",
+        photo: "images/sraya-dutta.jpg"
+      },
+      {
+        name: "Rutvi Anil Gokak",
+        initials: "RG",
+        role: "General Secretary",
+        meta: "ISE, Year 3",
+        photo: "images/rutvi-gokak.jpg"
+      }
+    ];
+
+    const DOMAINS_DATA = [
+      {
+        id: "technical",
+        title: "Technical Domain",
+        desc: "Architects club web platforms, hackathon infrastructure, and developer workshops.",
+        members: [
+          { name: "Technical Lead", initials: "TL", role: "Domain Lead • ISE", photo: "images/tech-lead.jpg" },
+          { name: "Full-Stack & Systems Team", initials: "DEV", role: "Core Developers • ISE / CSE", photo: "" }
+        ]
+      },
+      {
+        id: "research",
+        title: "Research Domain",
+        desc: "Curates problem statements, technical documentation, and applied computing study tracks.",
+        members: [
+          { name: "Research Lead", initials: "RL", role: "Domain Lead • ISE", photo: "images/research-lead.jpg" },
+          { name: "Research Associates", initials: "RA", role: "Applied AI & Systems • ISE / CSE", photo: "" }
+        ]
+      },
+      {
+        id: "design",
+        title: "Design Domain",
+        desc: "Crafts UI/UX systems, visual identity, event posters, and digital assets.",
+        members: [
+          { name: "Design Lead", initials: "DL", role: "Domain Lead • ISE", photo: "images/design-lead.jpg" },
+          { name: "UI/UX & Visual Designers", initials: "UX", role: "Brand & Product Design", photo: "" }
+        ]
+      },
+      {
+        id: "pr",
+        title: "PR & Marketing",
+        desc: "Manages sponsorships, speaker outreach, campus promotions, and external relations.",
+        members: [
+          { name: "PR & Sponsorship Lead", initials: "PR", role: "Domain Lead • ISE", photo: "images/pr-lead.jpg" },
+          { name: "Outreach Coordinators", initials: "OC", role: "Partnerships & Campus Relations", photo: "" }
+        ]
+      },
+      {
+        id: "social",
+        title: "Social Media",
+        desc: "Drives digital storytelling, event coverage, and community engagement on @ase.nmit.",
+        members: [
+          { name: "Akshat Shaurya", initials: "AS", role: "Media Lead • ISE, Year 3", photo: "images/akshat-shaurya.jpg" },
+          { name: "Content & Media Team", initials: "SM", role: "Photography, Reels & Coverage", photo: "" }
+        ]
+      }
+    ];
+
+    // Render Leadership Cards with Photo + Graceful Initials Fallback
+    function renderLeadership() {
+      const grid = document.getElementById("leadership-grid");
+      if (!grid) return;
+      grid.innerHTML = LEADERSHIP_DATA.map(person => `
+        <article class="glass-card profile-card">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              ${person.photo
+                ? `<img src="${person.photo}" alt="${person.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                   <span class="avatar-initials" style="display:none;">${person.initials}</span>`
+                : `<span class="avatar-initials">${person.initials}</span>`
+              }
+            </div>
+          </div>
+          <h3 class="profile-name">${person.name}</h3>
+          <p class="profile-role">${person.role}</p>
+          <p class="profile-meta">${person.meta}</p>
+        </article>
+      `).join("");
+    }
+
+    // Render Domain Cards with Member Photos + Fallback
+    function renderDomains(filter = "all") {
+      const grid = document.getElementById("domains-grid");
+      if (!grid) return;
+      const filtered = filter === "all"
+        ? DOMAINS_DATA
+        : DOMAINS_DATA.filter(d => d.id === filter);
+
+      grid.innerHTML = filtered.map(domain => `
+        <article class="glass-card">
+          <div class="domain-card-header">
+            <span class="domain-tag" style="margin-bottom:0;">${domain.title}</span>
+            <span class="badge">ASE Domain</span>
+          </div>
+          <p class="card-desc" style="margin-bottom: 16px;">${domain.desc}</p>
+          <div>
+            ${domain.members.map(m => `
+              <div class="domain-member-row">
+                <div class="mini-avatar">
+                  ${m.photo
+                    ? `<img src="${m.photo}" alt="${m.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                       <span style="display:none;">${m.initials}</span>`
+                    : `<span>${m.initials}</span>`
+                  }
+                </div>
+                <div>
+                  <div style="font-weight: 600; font-size: 0.92rem; color: var(--text-primary);">${m.name}</div>
+                  <div style="font-size: 0.8rem; color: var(--text-secondary);">${m.role}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterDomains(domainId, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderDomains(domainId);
+    }
+
     // 1. Scroll Progress Indicator
-    window.addEventListener('scroll', () => {
+    window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      document.getElementById('scroll-progress').style.width = pct + '%';
+      document.getElementById("scroll-progress").style.width = pct + "%";
     });
 
     // 2. Mobile Menu Toggle
     function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('open');
+      document.getElementById("mobile-menu").classList.toggle("open");
     }
 
-    // 3. Multi-Page View Switching (Home <-> About)
+    // 3. Multi-Page View Switching
     function switchPage(pageName) {
-      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + pageName).classList.add('active');
+      document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + pageName).classList.add("active");
 
-      document.querySelectorAll('.nav-link[data-target]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.target === pageName);
+      document.querySelectorAll(".nav-link[data-target]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === pageName);
       });
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
       triggerScrollReveal();
     }
 
@@ -1038,34 +1275,34 @@
       switchPage(pageName);
       setTimeout(() => {
         const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        if (el) el.scrollIntoView({ behavior: "smooth" });
       }, 60);
     }
 
     // 4. Toggle Extra Announcements
     function toggleExtraAnnouncements(btn) {
-      const extras = document.querySelectorAll('.extra-announcement');
-      const isHidden = extras[0].style.display === 'none';
-      extras.forEach(el => (el.style.display = isHidden ? 'block' : 'none'));
-      btn.textContent = isHidden ? 'Show Less' : 'View All';
+      const extras = document.querySelectorAll(".extra-announcement");
+      const isHidden = extras[0].style.display === "none";
+      extras.forEach(el => (el.style.display = isHidden ? "block" : "none"));
+      btn.textContent = isHidden ? "Show Less" : "View All";
     }
 
     // 5. Cursor-Tracking Radial Spotlight on Glass Cards
-    document.addEventListener('mousemove', (e) => {
-      document.querySelectorAll('.glass-card').forEach(card => {
+    document.addEventListener("mousemove", (e) => {
+      document.querySelectorAll(".glass-card").forEach(card => {
         const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
-        card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        card.style.setProperty("--mouse-x", (e.clientX - rect.left) + "px");
+        card.style.setProperty("--mouse-y", (e.clientY - rect.top) + "px");
       });
     });
 
     // 6. Scroll-Reveal Observer
     function triggerScrollReveal() {
-      const reveals = document.querySelectorAll('.reveal');
+      const reveals = document.querySelectorAll(".reveal");
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+            entry.target.classList.add("visible");
           }
         });
       }, { threshold: 0.12 });
@@ -1074,11 +1311,13 @@
     }
 
     // 7. Interactive Three.js Wireframe Core + Particle Constellation
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener("DOMContentLoaded", () => {
+      renderLeadership();
+      renderDomains("all");
       triggerScrollReveal();
 
-      const container = document.getElementById('hero-canvas-wrap');
-      if (!container || typeof THREE === 'undefined') return;
+      const container = document.getElementById("hero-canvas-wrap");
+      if (!container || typeof THREE === "undefined") return;
 
       try {
         const scene = new THREE.Scene();
@@ -1090,7 +1329,6 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         container.appendChild(renderer.domElement);
 
-        // Outer Wireframe Icosahedron
         const geometry = new THREE.IcosahedronGeometry(1.9, 1);
         const material = new THREE.MeshBasicMaterial({
           color: 0x38bdf8,
@@ -1102,7 +1340,6 @@
         core.position.set(1.65, 0, 0);
         scene.add(core);
 
-        // Inner Counter-Rotating Core
         const innerGeo = new THREE.OctahedronGeometry(1.05, 0);
         const innerMat = new THREE.MeshBasicMaterial({
           color: 0x818cf8,
@@ -1114,7 +1351,6 @@
         innerCore.position.set(1.65, 0, 0);
         scene.add(innerCore);
 
-        // Orbital Ring
         const ringGeo = new THREE.TorusGeometry(2.55, 0.015, 8, 80);
         const ringMat = new THREE.MeshBasicMaterial({
           color: 0x38bdf8,
@@ -1126,14 +1362,13 @@
         ring.rotation.x = Math.PI / 3;
         scene.add(ring);
 
-        // Floating Particle Field
         const particleCount = 140;
         const posArray = new Float32Array(particleCount * 3);
         for (let i = 0; i < particleCount * 3; i++) {
           posArray[i] = (Math.random() - 0.5) * 14;
         }
         const particleGeo = new THREE.BufferGeometry();
-        particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particleGeo.setAttribute("position", new THREE.BufferAttribute(posArray, 3));
         const particleMat = new THREE.PointsMaterial({
           size: 0.035,
           color: 0x38bdf8,
@@ -1143,10 +1378,9 @@
         const particles = new THREE.Points(particleGeo, particleMat);
         scene.add(particles);
 
-        // Mouse Parallax Tracking
         let targetX = 0;
         let targetY = 0;
-        window.addEventListener('mousemove', (e) => {
+        window.addEventListener("mousemove", (e) => {
           targetX = (e.clientX / window.innerWidth - 0.5) * 0.6;
           targetY = (e.clientY / window.innerHeight - 0.5) * 0.6;
         });
@@ -1160,7 +1394,6 @@
           ring.rotation.z += 0.002;
           particles.rotation.y += 0.0008;
 
-          // Smooth cursor tilt
           scene.rotation.y += (targetX - scene.rotation.y) * 0.04;
           scene.rotation.x += (targetY - scene.rotation.x) * 0.04;
 
@@ -1168,14 +1401,14 @@
         }
         animate();
 
-        window.addEventListener('resize', () => {
+        window.addEventListener("resize", () => {
           if (!container.clientWidth) return;
           camera.aspect = container.clientWidth / container.clientHeight;
           camera.updateProjectionMatrix();
           renderer.setSize(container.clientWidth, container.clientHeight);
         });
       } catch (e) {
-        container.style.display = 'none';
+        container.style.display = "none";
       }
     });
   </script>
