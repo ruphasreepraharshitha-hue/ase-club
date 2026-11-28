@@ -6,35 +6,36 @@
   <title>ASE | Advanced Software Engineering — NMIT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 
   <style>
     :root {
-      --bg-base: #060913;
-      --bg-surface: rgba(15, 23, 42, 0.65);
-      --bg-surface-hover: rgba(30, 41, 59, 0.85);
-      --border-glass: rgba(56, 189, 248, 0.18);
-      --border-glow: rgba(56, 189, 248, 0.55);
+      --bg-base: #040711;
+      --bg-surface: rgba(13, 20, 38, 0.72);
+      --bg-surface-hover: rgba(22, 33, 62, 0.88);
+      --border-glass: rgba(56, 189, 248, 0.2);
+      --border-glow: rgba(56, 189, 248, 0.65);
       --accent-cyan: #38bdf8;
       --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
-      --radius-card: 16px;
+      --radius-card: 18px;
       --radius-btn: 10px;
       --font-heading: 'Space Grotesk', sans-serif;
       --font-body: 'Inter', sans-serif;
-      --nav-height: 72px;
+      --font-mono: 'JetBrains Mono', monospace;
+      --nav-height: 74px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(129, 140, 248, 0.08) 0%, transparent 45%);
       color: var(--text-primary);
       font-family: var(--font-body);
       line-height: 1.6;
@@ -51,20 +52,13 @@
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo), var(--accent-cyan));
-      background-size: 200% 100%;
-      animation: gradientFlow 3s linear infinite;
-      box-shadow: 0 0 12px var(--accent-cyan);
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo), var(--accent-emerald));
+      box-shadow: 0 0 14px var(--accent-cyan);
       z-index: 1000;
       transition: width 0.08s ease-out;
     }
 
-    @keyframes gradientFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    /* Ambient Floating Bubbles */
+    /* Ambient Floating Orbs */
     .ambient-bubbles {
       position: fixed;
       inset: 0;
@@ -75,16 +69,16 @@
     .bubble {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
-      animation: floatBubble 16s infinite ease-in-out alternate;
+      filter: blur(40px);
+      animation: floatBubble 18s infinite ease-in-out alternate;
     }
-    .bubble:nth-child(1) { width: 340px; height: 340px; top: 8%; left: -5%; animation-duration: 20s; }
-    .bubble:nth-child(2) { width: 440px; height: 440px; bottom: 12%; right: -8%; background: radial-gradient(circle, rgba(129, 140, 248, 0.12) 0%, transparent 70%); animation-duration: 24s; }
-    .bubble:nth-child(3) { width: 240px; height: 240px; top: 52%; left: 38%; animation-duration: 18s; }
+    .bubble:nth-child(1) { width: 360px; height: 360px; top: 5%; left: -6%; background: rgba(56, 189, 248, 0.14); }
+    .bubble:nth-child(2) { width: 440px; height: 440px; bottom: 10%; right: -8%; background: rgba(129, 140, 248, 0.14); animation-duration: 24s; }
+    .bubble:nth-child(3) { width: 260px; height: 260px; top: 50%; left: 40%; background: rgba(52, 211, 153, 0.08); animation-duration: 20s; }
 
     @keyframes floatBubble {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, -45px) scale(1.1); }
+      100% { transform: translate(40px, -50px) scale(1.12); }
     }
 
     /* Sticky Header */
@@ -92,13 +86,13 @@
       position: sticky;
       top: 0;
       height: var(--nav-height);
-      background: rgba(6, 9, 19, 0.85);
-      backdrop-filter: blur(16px);
+      background: rgba(4, 7, 17, 0.84);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-glass);
       z-index: 900;
     }
     .nav-container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       height: 100%;
       padding: 0 24px;
@@ -115,22 +109,20 @@
       cursor: pointer;
     }
     .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
       display: grid;
       place-items: center;
       font-family: var(--font-heading);
       font-weight: 700;
-      color: #060913;
+      color: #040711;
       font-size: 1rem;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .brand:hover .brand-badge {
-      transform: rotate(-6deg) scale(1.08);
-    }
+    .brand:hover .brand-badge { transform: rotate(-6deg) scale(1.08); }
     .brand-text span {
       display: block;
       font-family: var(--font-heading);
@@ -147,7 +139,7 @@
     nav.desktop-nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
     .nav-link {
       background: none;
@@ -162,16 +154,11 @@
       text-decoration: none;
       transition: color 0.2s ease;
     }
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--text-primary);
-    }
+    .nav-link:hover, .nav-link.active { color: var(--text-primary); }
     .nav-link.active::after {
       content: '';
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       height: 2px;
       background: var(--accent-cyan);
       box-shadow: 0 0 10px var(--accent-cyan);
@@ -191,16 +178,14 @@
     .mobile-menu {
       display: none;
       flex-direction: column;
-      background: rgba(10, 15, 30, 0.98);
+      background: rgba(8, 13, 28, 0.98);
       border-bottom: 1px solid var(--border-glass);
       padding: 16px 24px;
       gap: 12px;
     }
-    .mobile-menu.open {
-      display: flex;
-    }
+    .mobile-menu.open { display: flex; }
 
-    /* Buttons */
+    /* Futuristic Buttons */
     .btn {
       position: relative;
       overflow: hidden;
@@ -221,28 +206,24 @@
     .btn::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
       transform: skewX(-20deg);
       transition: left 0.55s ease;
     }
-    .btn:hover::after {
-      left: 140%;
-    }
+    .btn:hover::after { left: 140%; }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-      color: #060913;
-      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.28);
+      color: #040711;
+      box-shadow: 0 4px 22px rgba(56, 189, 248, 0.32);
     }
     .btn-primary:hover {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.5);
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.55);
     }
     .btn-secondary {
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.85);
       color: var(--text-primary);
       border: 1px solid var(--border-glass);
     }
@@ -252,16 +233,17 @@
       transform: translateY(-3px);
     }
 
-    /* Cursor-Tracking Glass Cards */
+    /* 3D Tilt + Cursor Spotlight Glass Cards */
     .glass-card {
       position: relative;
       overflow: hidden;
       background: var(--bg-surface);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-card);
       padding: 28px;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .glass-card::before {
       content: '';
@@ -269,20 +251,17 @@
       inset: 0;
       background: radial-gradient(
         420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(56, 189, 248, 0.14),
+        rgba(56, 189, 248, 0.16),
         transparent 65%
       );
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
     }
-    .glass-card:hover::before {
-      opacity: 1;
-    }
+    .glass-card:hover::before { opacity: 1; }
     .glass-card:hover {
-      transform: translateY(-6px);
       border-color: var(--border-glow);
-      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.7), 0 0 24px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.75), 0 0 26px rgba(56, 189, 248, 0.18);
     }
 
     /* Scroll Reveal */
@@ -291,21 +270,10 @@
       transform: translateY(28px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    main {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-    }
-    .section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 76px 24px;
-    }
+    main { position: relative; z-index: 1; flex: 1; }
+    .section { max-width: 1220px; margin: 0 auto; padding: 76px 24px; }
     .section-header {
       display: flex;
       align-items: flex-end;
@@ -316,37 +284,28 @@
     }
     .section-kicker {
       color: var(--accent-cyan);
-      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       margin-bottom: 6px;
       display: block;
     }
-    h1, h2, h3 {
-      font-family: var(--font-heading);
-      line-height: 1.2;
-    }
-    h2 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-    }
+    h1, h2, h3 { font-family: var(--font-heading); line-height: 1.2; }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.35rem); }
 
-    .page-view {
-      display: none;
-    }
-    .page-view.active {
-      display: block;
-      animation: pageFade 0.4s ease;
-    }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: pageFade 0.4s ease; }
     @keyframes pageFade {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* A. HERO SECTION */
+    /* ==================== A. HERO + LIVE CODE TERMINAL ==================== */
     .hero {
       position: relative;
-      min-height: calc(90vh - var(--nav-height));
+      min-height: calc(92vh - var(--nav-height));
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -356,7 +315,7 @@
       position: absolute;
       inset: 0;
       z-index: 0;
-      opacity: 0.72;
+      opacity: 0.78;
       pointer-events: none;
     }
     .hero-fallback-grid {
@@ -365,81 +324,189 @@
       background-image:
         linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
         linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(circle at 70% 50%, black 25%, transparent 75%);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 65% 50%, black 30%, transparent 80%);
     }
-    .hero-content {
+    .hero-grid {
       position: relative;
       z-index: 2;
-      max-width: 1200px;
+      max-width: 1220px;
       width: 100%;
       margin: 0 auto;
-      padding: 64px 24px;
+      padding: 60px 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
     }
     .hero-box {
-      max-width: 680px;
-      background: rgba(6, 9, 19, 0.68);
-      backdrop-filter: blur(10px);
+      background: rgba(4, 7, 17, 0.72);
+      backdrop-filter: blur(12px);
       padding: 36px;
-      border-radius: 20px;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      border-radius: 22px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--accent-emerald);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      margin-bottom: 16px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+      animation: blink 1.6s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0.3; } }
+
     .hero-subtitle {
       color: var(--accent-cyan);
       font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-      letter-spacing: 0.03em;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
     }
     .hero h1 {
-      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-size: clamp(2.25rem, 4.2vw, 3.45rem);
       margin-bottom: 16px;
-      background: linear-gradient(90deg, #ffffff 0%, #38bdf8 50%, #818cf8 75%, #ffffff 100%);
+      background: linear-gradient(90deg, #ffffff 0%, #38bdf8 45%, #818cf8 75%, #ffffff 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: shimmerText 6s linear infinite;
     }
-    @keyframes shimmerText {
-      to { background-position: 200% center; }
-    }
+    @keyframes shimmerText { to { background-position: 200% center; } }
     .hero-tagline {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--text-secondary);
       margin-bottom: 28px;
     }
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
-    /* Grids */
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
+    /* Interactive Developer Terminal Widget */
+    .terminal-card {
+      background: rgba(7, 11, 24, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(56, 189, 248, 0.14);
+      font-family: var(--font-mono);
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 24px;
-    }
-
-    /* Badges & Cards */
-    .meta-row {
+    .terminal-header {
+      background: rgba(15, 23, 42, 0.95);
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      font-size: 0.82rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
+    .terminal-dots { display: flex; gap: 7px; }
+    .terminal-dots span { width: 11px; height: 11px; border-radius: 50%; }
+    .terminal-dots span:nth-child(1) { background: #ef4444; }
+    .terminal-dots span:nth-child(2) { background: #f59e0b; }
+    .terminal-dots span:nth-child(3) { background: #10b981; }
+    .terminal-title { font-size: 0.76rem; color: var(--text-secondary); }
+    .terminal-body {
+      padding: 20px;
+      font-size: 0.84rem;
+      line-height: 1.75;
+      color: #e2e8f0;
+      min-height: 245px;
+    }
+    .t-prompt { color: var(--accent-emerald); }
+    .t-cmd { color: var(--accent-cyan); }
+    .t-key { color: var(--accent-indigo); }
+    .t-str { color: #fbbf24; }
+    .t-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: var(--accent-cyan);
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    .terminal-footer {
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.6);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .t-chip {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .t-chip:hover { background: var(--accent-cyan); color: #040711; }
+
+    /* Animated Metrics Strip */
+    .metrics-bar {
+      max-width: 1220px;
+      margin: -34px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 5;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .metric-card {
+      background: rgba(10, 16, 34, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .metric-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-cyan);
+    }
+    .metric-num {
+      font-family: var(--font-heading);
+      font-size: 2.1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+    .metric-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+
+    /* Badges & Cards */
+    .meta-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 0.82rem; }
     .badge {
       padding: 4px 10px;
       border-radius: 999px;
@@ -448,74 +515,31 @@
       font-weight: 600;
       font-size: 0.76rem;
     }
-    .date-text {
-      color: var(--text-secondary);
-    }
-    .card-title {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-      color: var(--text-primary);
-    }
-    .card-desc {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
+    .date-text { color: var(--text-secondary); }
+    .card-title { font-size: 1.2rem; margin-bottom: 10px; color: var(--text-primary); }
+    .card-desc { color: var(--text-secondary); font-size: 0.94rem; }
 
-    /* Verified Stats Row in About Preview */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(56, 189, 248, 0.16);
-    }
-    .stat-box strong {
-      display: block;
-      font-family: var(--font-heading);
-      font-size: 1.65rem;
-      color: var(--accent-cyan);
-    }
-    .stat-box span {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    /* C. About Preview */
-    .about-preview-card {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-    .pillar-list {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
+    /* About Preview */
+    .about-preview-card { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; }
+    .pillar-list { list-style: none; display: grid; gap: 12px; }
     .pillar-list li {
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: rgba(6, 9, 19, 0.55);
-      border: 1px solid rgba(56, 189, 248, 0.14);
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(4, 7, 17, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.15);
       font-size: 0.92rem;
       color: var(--text-primary);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .pillar-list li:hover {
-      transform: translateX(6px);
-      border-color: var(--accent-cyan);
-    }
-    .pillar-list li strong {
-      color: var(--accent-cyan);
-    }
+    .pillar-list li:hover { transform: translateX(6px); border-color: var(--accent-cyan); }
+    .pillar-list li strong { color: var(--accent-cyan); }
 
-    /* D. I-Solve Flagship Banner */
+    /* I-Solve Flagship Banner */
     .isolve-banner {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 27, 75, 0.85) 100%);
-      border: 1px solid rgba(129, 140, 248, 0.35);
-      border-radius: 20px;
-      padding: 40px;
+      background: linear-gradient(135deg, rgba(13, 20, 38, 0.92) 0%, rgba(30, 27, 75, 0.88) 100%);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      border-radius: 22px;
+      padding: 42px;
       display: grid;
       grid-template-columns: 1.25fr 1fr;
       gap: 32px;
@@ -523,8 +547,8 @@
     }
     .isolve-visual {
       min-height: 240px;
-      border-radius: 14px;
-      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.22), rgba(6, 9, 19, 0.92));
+      border-radius: 16px;
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.24), rgba(4, 7, 17, 0.94));
       border: 1px solid var(--border-glass);
       display: flex;
       flex-direction: column;
@@ -533,36 +557,74 @@
       text-align: center;
       padding: 24px;
     }
-    .isolve-highlights {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 20px 0 28px;
-    }
+    .isolve-highlights { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
     .highlight-chip {
       padding: 6px 14px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       font-size: 0.85rem;
       color: var(--text-primary);
     }
 
-    /* F. Join CTA */
-    .cta-box {
-      text-align: center;
-      padding: 56px 28px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.75), rgba(6, 9, 19, 0.95));
-      border: 1px solid var(--border-glow);
-      border-radius: 20px;
+    /* Gallery Cards */
+    .gallery-card {
+      padding: 0;
+      cursor: pointer;
     }
-    .cta-box p {
-      max-width: 600px;
-      margin: 14px auto 28px;
-      color: var(--text-secondary);
+    .gallery-thumb {
+      height: 210px;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-glass);
+    }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .gallery-card:hover .gallery-thumb img { transform: scale(1.07); }
+    .gallery-placeholder-icon {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+      padding: 8px 14px;
+      border: 1px dashed rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+    }
+    .gallery-caption { padding: 18px 22px; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; animation: pageFade 0.25s ease; }
+    .lightbox-box {
+      max-width: 780px;
+      width: 100%;
+      background: #0b1224;
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
     }
 
-    /* ==================== TEAM & PHOTO AVATAR CARDS ==================== */
+    /* Team & Domain Cards */
     .domain-tag {
       display: inline-block;
       margin-bottom: 12px;
@@ -571,17 +633,11 @@
       font-weight: 700;
       font-size: 1.05rem;
     }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
     .filter-btn {
       padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       border: 1px solid var(--border-glass);
       color: var(--text-secondary);
       font-family: var(--font-body);
@@ -590,27 +646,22 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .filter-btn:hover,
-    .filter-btn.active {
+    .filter-btn:hover, .filter-btn.active {
       background: rgba(56, 189, 248, 0.18);
       border-color: var(--accent-cyan);
       color: var(--text-primary);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
     }
 
-    .profile-card {
-      text-align: center;
-      padding: 28px 20px;
-    }
+    .profile-card { text-align: center; padding: 28px 20px; }
     .avatar-ring {
-      width: 96px;
-      height: 96px;
+      width: 98px;
+      height: 98px;
       margin: 0 auto 16px;
       border-radius: 50%;
       padding: 3px;
       background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
-      position: relative;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.3);
     }
     .avatar-inner {
       width: 100%;
@@ -620,45 +671,19 @@
       background: #0b1224;
       display: grid;
       place-items: center;
-      position: relative;
     }
-    .avatar-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .avatar-initials {
       font-family: var(--font-heading);
       font-weight: 700;
       font-size: 1.35rem;
       color: var(--accent-cyan);
-      letter-spacing: 0.04em;
     }
-    .profile-name {
-      font-family: var(--font-heading);
-      font-size: 1.15rem;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-    .profile-role {
-      color: var(--accent-cyan);
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .profile-meta {
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-    }
+    .profile-name { font-family: var(--font-heading); font-size: 1.15rem; color: var(--text-primary); margin-bottom: 4px; }
+    .profile-role { color: var(--accent-cyan); font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; }
+    .profile-meta { color: var(--text-secondary); font-size: 0.8rem; }
 
-    /* Domain roster card */
-    .domain-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .domain-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .domain-member-row {
       display: flex;
       align-items: center;
@@ -666,9 +691,7 @@
       padding: 10px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .domain-member-row:last-child {
-      border-bottom: none;
-    }
+    .domain-member-row:last-child { border-bottom: none; }
     .mini-avatar {
       width: 40px;
       height: 40px;
@@ -684,22 +707,50 @@
       font-weight: 700;
       color: var(--accent-cyan);
     }
-    .mini-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .mini-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Join CTA */
+    .cta-box {
+      text-align: center;
+      padding: 56px 28px;
+      background: linear-gradient(180deg, rgba(13, 20, 38, 0.82), rgba(4, 7, 17, 0.96));
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+    }
+    .cta-box p { max-width: 600px; margin: 14px auto 24px; color: var(--text-secondary); }
+    .domain-pills-select {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .domain-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glass);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .domain-pill.selected, .domain-pill:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--text-primary);
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border-glass);
-      background: rgba(4, 7, 15, 0.95);
+      background: rgba(3, 5, 13, 0.96);
       padding: 48px 24px 28px;
       position: relative;
       z-index: 1;
     }
     .footer-grid {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1.5fr 1fr 1fr;
@@ -707,14 +758,8 @@
       padding-bottom: 32px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .footer-links {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .footer-links a,
-    .footer-links button {
+    .footer-links { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
+    .footer-links a, .footer-links button {
       color: var(--text-secondary);
       text-decoration: none;
       background: none;
@@ -726,12 +771,9 @@
       padding: 0;
       transition: color 0.2s ease;
     }
-    .footer-links a:hover,
-    .footer-links button:hover {
-      color: var(--accent-cyan);
-    }
+    .footer-links a:hover, .footer-links button:hover { color: var(--accent-cyan); }
     .footer-bottom {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 20px auto 0;
       display: flex;
       justify-content: space-between;
@@ -741,24 +783,17 @@
       color: var(--text-secondary);
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 920px) {
       nav.desktop-nav { display: none; }
       .mobile-toggle { display: block; }
-      .about-preview-card,
-      .isolve-banner,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-      .stats-strip {
-        grid-template-columns: 1fr;
-      }
+      .hero-grid, .about-preview-card, .isolve-banner, .footer-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
   <div id="scroll-progress"></div>
 
-  <!-- Subtle Floating Background Bubbles -->
   <div class="ambient-bubbles" aria-hidden="true">
     <div class="bubble"></div>
     <div class="bubble"></div>
@@ -779,6 +814,7 @@
       <nav class="desktop-nav" aria-label="Primary Navigation">
         <button class="nav-link active" data-target="home" onclick="switchPage('home')">Home</button>
         <button class="nav-link" data-target="about" onclick="switchPage('about')">About & Team</button>
+        <button class="nav-link" data-target="gallery" onclick="switchPage('gallery')">Gallery</button>
         <a class="nav-link" href="#isolve-section" onclick="navigateToSection('home', 'isolve-section')">I-Solve</a>
         <a class="nav-link" href="#join-section" onclick="navigateToSection('home', 'join-section')">Join Us</a>
       </nav>
@@ -789,6 +825,7 @@
     <div id="mobile-menu" class="mobile-menu">
       <button class="nav-link active" data-target="home" onclick="switchPage('home'); toggleMobileMenu()">Home</button>
       <button class="nav-link" data-target="about" onclick="switchPage('about'); toggleMobileMenu()">About & Team</button>
+      <button class="nav-link" data-target="gallery" onclick="switchPage('gallery'); toggleMobileMenu()">Gallery</button>
       <a class="nav-link" href="#isolve-section" onclick="navigateToSection('home', 'isolve-section'); toggleMobileMenu()">I-Solve</a>
       <a class="nav-link" href="#join-section" onclick="navigateToSection('home', 'join-section'); toggleMobileMenu()">Join Us</a>
     </div>
@@ -797,36 +834,86 @@
   <main>
     <!-- ==================== HOME VIEW ==================== -->
     <div id="view-home" class="page-view active">
-      <!-- A. HERO SECTION -->
+      <!-- A. HERO SECTION + INTERACTIVE TERMINAL -->
       <section class="hero">
         <div class="hero-fallback-grid" aria-hidden="true"></div>
         <div id="hero-canvas-wrap" aria-hidden="true"></div>
 
-        <div class="hero-content">
+        <div class="hero-grid">
           <div class="hero-box">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span>ASE CLUB • NMIT BENGALURU</span>
+            </div>
             <p class="hero-subtitle">Department of Information Science and Engineering, NMIT</p>
             <h1>Advanced Software Engineering (ASE)</h1>
             <p class="hero-tagline">“Crafting Scalable Code, Engineering Future Systems.”</p>
             <div class="hero-actions">
               <a href="#upcoming-events" class="btn btn-primary">Explore Events</a>
-              <a href="#join-section" class="btn btn-secondary">Join ASE</a>
+              <button class="btn btn-secondary" onclick="switchPage('about')">Meet the 63 Members →</button>
+            </div>
+          </div>
+
+          <!-- Interactive Live Code Terminal -->
+          <div class="terminal-card" aria-label="Interactive ASE System Terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots"><span></span><span></span><span></span></div>
+              <span class="terminal-title">ase-nmit@core: ~/system</span>
+            </div>
+            <div class="terminal-body" id="terminal-output">
+              <div><span class="t-prompt">ase@nmit:~$</span> <span class="t-cmd">cat club.config.json</span></div>
+              <div>{</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"club"</span>: <span class="t-str">"Advanced Software Engineering"</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"department"</span>: <span class="t-str">"ISE, NMIT Bengaluru"</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"activeMembers"</span>: <span class="t-cmd">63</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"flagship"</span>: <span class="t-str">"I-Solve Hackathon"</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"domains"</span>: [<span class="t-str">"Tech"</span>, <span class="t-str">"Research"</span>, <span class="t-str">"Design"</span>, <span class="t-str">"PR"</span>, <span class="t-str">"Media"</span>]</div>
+              <div>}</div>
+              <div style="margin-top: 6px;"><span class="t-prompt">ase@nmit:~$</span> <span class="t-cursor"></span></div>
+            </div>
+            <div class="terminal-footer">
+              <button class="t-chip" onclick="runTerminalCmd('config')">club.config</button>
+              <button class="t-chip" onclick="runTerminalCmd('isolve')">./run-isolve.sh</button>
+              <button class="t-chip" onclick="runTerminalCmd('team')">list --leadership</button>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- ANIMATED METRICS STRIP -->
+      <div class="metrics-bar reveal">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-num" data-target="63">63</span>
+            <span class="metric-label">Students on the Team</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num" data-target="5">5</span>
+            <span class="metric-label">Specialized Domains</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num" data-target="2">2+</span>
+            <span class="metric-label">Branches Collaborating</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num" data-target="1">1</span>
+            <span class="metric-label">Flagship Hackathon (I-Solve)</span>
+          </div>
+        </div>
+      </div>
+
       <!-- B. LATEST ANNOUNCEMENTS -->
       <section class="section reveal" id="announcements">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Club Updates</span>
+            <span class="section-kicker">// CLUB_UPDATES</span>
             <h2>Latest Announcements</h2>
           </div>
           <button class="btn btn-secondary" onclick="toggleExtraAnnouncements(this)">View All</button>
         </div>
 
         <div class="grid-3" id="announcements-grid">
-          <article class="glass-card">
+          <article class="glass-card tilt-card">
             <div class="meta-row">
               <span class="badge">Recruitment</span>
               <span class="date-text">October 2026</span>
@@ -835,7 +922,7 @@
             <p class="card-desc">Applications are open across Technical, Research, Design, PR & Marketing, and Social Media domains for NMIT students.</p>
           </article>
 
-          <article class="glass-card">
+          <article class="glass-card tilt-card">
             <div class="meta-row">
               <span class="badge">Flagship</span>
               <span class="date-text">Upcoming Edition</span>
@@ -844,7 +931,7 @@
             <p class="card-desc">Problem statement curation and mentorship tracks are underway for our annual flagship engineering hackathon.</p>
           </article>
 
-          <article class="glass-card">
+          <article class="glass-card tilt-card">
             <div class="meta-row">
               <span class="badge">Workshop</span>
               <span class="date-text">Semester Schedule</span>
@@ -853,7 +940,7 @@
             <p class="card-desc">Hands-on peer sessions covering production Git workflows, modular architecture, and cloud deployment fundamentals.</p>
           </article>
 
-          <article class="glass-card extra-announcement" style="display: none;">
+          <article class="glass-card tilt-card extra-announcement" style="display: none;">
             <div class="meta-row">
               <span class="badge">Research</span>
               <span class="date-text">Archive</span>
@@ -868,29 +955,14 @@
       <section class="section reveal" id="about-preview">
         <div class="glass-card about-preview-card">
           <div>
-            <span class="section-kicker">Who We Are</span>
-            <h2 style="margin-bottom: 16px;">Bridging Classroom Theory & Production Engineering</h2>
-            <p class="card-desc">
-              Advanced Software Engineering (ASE) is the student-driven technical community of the Department of Information Science and Engineering at NMIT. We bring together builders, researchers, and designers to architect real-world software, host technical hackathons, and cultivate strong engineering practices.
+            <span class="section-kicker">// WHO_WE_ARE</span>
+            <h2 style="margin-bottom: 16px;">A Student Community for People Who Build</h2>
+            <p class="card-desc" style="margin-bottom: 24px;">
+              The ASE Club at NMIT is a student-focused technical community in the Department of Information Science and Engineering. Through hackathons, hands-on workshops, and collaborative builds, we help students turn ideas into scalable software systems.
             </p>
-
-            <div class="stats-strip">
-              <div class="stat-box">
-                <strong>63</strong>
-                <span>Student Team Members</span>
-              </div>
-              <div class="stat-box">
-                <strong>5</strong>
-                <span>Specialized Domains</span>
-              </div>
-              <div class="stat-box">
-                <strong>I-Solve</strong>
-                <span>Flagship Hackathon</span>
-              </div>
-            </div>
-
-            <div style="margin-top: 24px;">
-              <button class="btn btn-primary" onclick="switchPage('about')">Meet the Team & Domains →</button>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="switchPage('about')">Explore Team & Domains →</button>
+              <button class="btn btn-secondary" onclick="switchPage('gallery')">Open Event Gallery</button>
             </div>
           </div>
 
@@ -907,7 +979,7 @@
       <section class="section reveal" id="isolve-section">
         <div class="isolve-banner">
           <div>
-            <span class="section-kicker">Flagship Hackathon</span>
+            <span class="section-kicker">// FLAGSHIP_HACKATHON</span>
             <h2 style="margin-bottom: 14px;">I-Solve Engineering Challenge</h2>
             <p class="card-desc">
               I-Solve brings student participants together to understand real-world challenges and develop technology-based solutions through teamwork, rapid prototyping, and software innovation.
@@ -921,7 +993,7 @@
           </div>
 
           <div class="isolve-visual">
-            <div style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 8px; letter-spacing: 0.06em;">
+            <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 8px; letter-spacing: 0.06em;">
               I-SOLVE
             </div>
             <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 280px;">
@@ -935,13 +1007,13 @@
       <section class="section reveal" id="upcoming-events">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Calendar</span>
+            <span class="section-kicker">// CALENDAR</span>
             <h2>Upcoming Events</h2>
           </div>
         </div>
 
         <div class="grid-3">
-          <article class="glass-card">
+          <article class="glass-card tilt-card">
             <div class="meta-row">
               <span class="badge">Hackathon</span>
               <span class="date-text">Date to be announced</span>
@@ -951,7 +1023,7 @@
             <a href="#join-section" class="nav-link" style="color: var(--accent-cyan); font-weight: 600;">Register Interest →</a>
           </article>
 
-          <article class="glass-card">
+          <article class="glass-card tilt-card">
             <div class="meta-row">
               <span class="badge">Technical Session</span>
               <span class="date-text">Date to be announced</span>
@@ -961,7 +1033,7 @@
             <a href="#join-section" class="nav-link" style="color: var(--accent-cyan); font-weight: 600;">Get Notified →</a>
           </article>
 
-          <article class="glass-card">
+          <article class="glass-card tilt-card">
             <div class="meta-row">
               <span class="badge">Community</span>
               <span class="date-text">Date to be announced</span>
@@ -973,16 +1045,25 @@
         </div>
       </section>
 
-      <!-- F. JOIN ASE CALL-TO-ACTION -->
+      <!-- F. JOIN ASE CALL-TO-ACTION WITH DOMAIN PICKER -->
       <section class="section reveal" id="join-section">
         <div class="cta-box">
-          <span class="section-kicker">Get Involved</span>
-          <h2>Ready to Build With ASE?</h2>
+          <span class="section-kicker">// GET_INVOLVED</span>
+          <h2>Want to Build With Us?</h2>
           <p>
-            Pick a domain, share what you love building, and join our 63-member student community in the Department of Information Science & Engineering at NMIT.
+            Select a domain you're interested in, tell us a little about what you build, and join our 63-member student community at NMIT.
           </p>
-          <a href="https://forms.gle/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Apply via Official Registration Form ↗
+
+          <div class="domain-pills-select" role="group" aria-label="Choose a domain">
+            <button type="button" class="domain-pill selected" onclick="selectJoinDomain(this)">Technical</button>
+            <button type="button" class="domain-pill" onclick="selectJoinDomain(this)">Research</button>
+            <button type="button" class="domain-pill" onclick="selectJoinDomain(this)">Design</button>
+            <button type="button" class="domain-pill" onclick="selectJoinDomain(this)">PR & Marketing</button>
+            <button type="button" class="domain-pill" onclick="selectJoinDomain(this)">Social Media</button>
+          </div>
+
+          <a href="https://forms.gle/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="join-cta-btn">
+            Apply for Technical Domain ↗
           </a>
         </div>
       </section>
@@ -993,26 +1074,26 @@
       <section class="section">
         <div class="section-header">
           <div>
-            <span class="section-kicker">About ASE — NMIT</span>
+            <span class="section-kicker">// ABOUT_ASE_NMIT</span>
             <h2>Vision, Mission & Objectives</h2>
           </div>
           <button class="btn btn-secondary" onclick="switchPage('home')">← Back to Home</button>
         </div>
 
         <div class="grid-3" style="margin-bottom: 64px;">
-          <div class="glass-card">
+          <div class="glass-card tilt-card">
             <span class="domain-tag">Vision</span>
             <p class="card-desc">
               To build an active and collaborative student tech community at NMIT that promotes excellence, innovation, and continuous learning.
             </p>
           </div>
-          <div class="glass-card">
+          <div class="glass-card tilt-card">
             <span class="domain-tag">Mission</span>
             <p class="card-desc">
               To provide students with opportunities to learn trending technologies, gain practical experience, collaborate across domains, and participate in meaningful technical activities.
             </p>
           </div>
-          <div class="glass-card">
+          <div class="glass-card tilt-card">
             <span class="domain-tag">Objectives</span>
             <p class="card-desc">
               Bridge academic foundations with real-world software practices, foster cross-domain teamwork, and deliver flagship events like I-Solve.
@@ -1020,22 +1101,20 @@
           </div>
         </div>
 
-        <!-- Faculty Coordinator & Core Leadership (With Photo Slots + Monogram Fallback) -->
+        <!-- Faculty Coordinator & Core Leadership -->
         <div class="section-header">
           <div>
-            <span class="section-kicker">Faculty & Core Leadership</span>
+            <span class="section-kicker">// CORE_COMMITTEE</span>
             <h2>The People Running ASE</h2>
           </div>
         </div>
 
-        <div class="grid-4" style="margin-bottom: 64px;" id="leadership-grid">
-          <!-- Cards populated cleanly from the TEAM_DATA array in JS -->
-        </div>
+        <div class="grid-4" style="margin-bottom: 64px;" id="leadership-grid"></div>
 
-        <!-- Student Team Grouped by Domains (With Domain Filter + Photo Slots) -->
+        <!-- Student Team Grouped by Domains -->
         <div class="section-header">
           <div>
-            <span class="section-kicker">63-Member Student Community</span>
+            <span class="section-kicker">// 63_STUDENT_MEMBERS</span>
             <h2>Student Team by Domains</h2>
           </div>
         </div>
@@ -1049,12 +1128,35 @@
           <button class="filter-btn" onclick="filterDomains('social', this)">Social Media</button>
         </div>
 
-        <div class="grid-3" id="domains-grid">
-          <!-- Domain cards populated cleanly from DOMAINS_DATA in JS -->
+        <div class="grid-3" id="domains-grid"></div>
+      </section>
+    </div>
+
+    <!-- ==================== GALLERY VIEW ==================== -->
+    <div id="view-gallery" class="page-view">
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">// EVENT_ARCHIVE</span>
+            <h2>ASE Moments & Gallery</h2>
+          </div>
+          <button class="btn btn-secondary" onclick="switchPage('home')">← Back to Home</button>
         </div>
+
+        <div class="grid-3" id="gallery-grid"></div>
       </section>
     </div>
   </main>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <div id="lightbox-media" style="margin-bottom: 16px;"></div>
+      <h3 id="lightbox-title" style="margin-bottom: 6px;"></h3>
+      <p id="lightbox-desc" class="card-desc" style="margin-bottom: 18px;"></p>
+      <button class="btn btn-secondary" onclick="closeLightbox()">Close Preview</button>
+    </div>
+  </div>
 
   <!-- Shared Global Footer -->
   <footer>
@@ -1077,6 +1179,7 @@
         <ul class="footer-links">
           <li><button onclick="switchPage('home')">Home</button></li>
           <li><button onclick="switchPage('about')">About & Team</button></li>
+          <li><button onclick="switchPage('gallery')">Event Gallery</button></li>
           <li><a href="#isolve-section" onclick="navigateToSection('home', 'isolve-section')">I-Solve Flagship</a></li>
           <li><a href="#join-section" onclick="navigateToSection('home', 'join-section')">Join ASE</a></li>
         </ul>
@@ -1100,37 +1203,13 @@
 
   <script>
     // =========================================================================
-    // TEAM & DOMAIN DATA (Add photos in an `images/` folder matching `photo`)
+    // DATA CONFIGURATION (Add photos inside `images/` folder)
     // =========================================================================
     const LEADERSHIP_DATA = [
-      {
-        name: "Deepika K M",
-        initials: "DM",
-        role: "Faculty Coordinator",
-        meta: "Dept. of ISE, NMIT",
-        photo: "images/deepika-km.jpg"
-      },
-      {
-        name: "Akshat Shaurya",
-        initials: "AS",
-        role: "President & Media Lead",
-        meta: "ISE, Year 3",
-        photo: "images/akshat-shaurya.jpg"
-      },
-      {
-        name: "Sraya Dutta",
-        initials: "SD",
-        role: "Vice President",
-        meta: "CSE, Year 3",
-        photo: "images/sraya-dutta.jpg"
-      },
-      {
-        name: "Rutvi Anil Gokak",
-        initials: "RG",
-        role: "General Secretary",
-        meta: "ISE, Year 3",
-        photo: "images/rutvi-gokak.jpg"
-      }
+      { name: "Deepika K M", initials: "DM", role: "Faculty Coordinator", meta: "Dept. of ISE, NMIT", photo: "images/deepika-km.jpg" },
+      { name: "Akshat Shaurya", initials: "AS", role: "President & Media Lead", meta: "ISE, Year 3", photo: "images/akshat-shaurya.jpg" },
+      { name: "Sraya Dutta", initials: "SD", role: "Vice President", meta: "CSE, Year 3", photo: "images/sraya-dutta.jpg" },
+      { name: "Rutvi Anil Gokak", initials: "RG", role: "General Secretary", meta: "ISE, Year 3", photo: "images/rutvi-gokak.jpg" }
     ];
 
     const DOMAINS_DATA = [
@@ -1181,12 +1260,64 @@
       }
     ];
 
-    // Render Leadership Cards with Photo + Graceful Initials Fallback
+    const GALLERY_DATA = [
+      { title: "I-Solve Hackathon Kickoff", desc: "Student teams collaborating on real-world software engineering problem statements.", photo: "images/gallery-1.jpg" },
+      { title: "Hands-On Technical Workshop", desc: "Peer-led coding session on modern web development and Git workflows.", photo: "images/gallery-2.jpg" },
+      { title: "ASE Core Team & Builders", desc: "The 63-member ASE student community at NMIT Bengaluru.", photo: "images/gallery-3.jpg" }
+    ];
+
+    // Interactive Terminal Commands
+    function runTerminalCmd(type) {
+      const box = document.getElementById("terminal-output");
+      if (type === "config") {
+        box.innerHTML = `
+          <div><span class="t-prompt">ase@nmit:~$</span> <span class="t-cmd">cat club.config.json</span></div>
+          <div>{</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"club"</span>: <span class="t-str">"Advanced Software Engineering"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"department"</span>: <span class="t-str">"ISE, NMIT Bengaluru"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"activeMembers"</span>: <span class="t-cmd">63</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"flagship"</span>: <span class="t-str">"I-Solve Hackathon"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"domains"</span>: [<span class="t-str">"Tech"</span>, <span class="t-str">"Research"</span>, <span class="t-str">"Design"</span>, <span class="t-str">"PR"</span>, <span class="t-str">"Media"</span>]</div>
+          <div>}</div>
+          <div style="margin-top:6px;"><span class="t-prompt">ase@nmit:~$</span> <span class="t-cursor"></span></div>
+        `;
+      } else if (type === "isolve") {
+        box.innerHTML = `
+          <div><span class="t-prompt">ase@nmit:~$</span> <span class="t-cmd">./run-isolve.sh --status</span></div>
+          <div style="color:#34d399;">[OK] Initializing I-Solve Flagship Environment...</div>
+          <div><span class="t-key">Track 01:</span> Scalable Web & Cloud Systems</div>
+          <div><span class="t-key">Track 02:</span> Applied AI & Developer Tooling</div>
+          <div><span class="t-key">Track 03:</span> Open Innovation for Campus & Society</div>
+          <div style="color:#fbbf24;">Status: Registrations & Problem Statements Opening Soon</div>
+          <div style="margin-top:6px;"><span class="t-prompt">ase@nmit:~$</span> <span class="t-cursor"></span></div>
+        `;
+      } else if (type === "team") {
+        box.innerHTML = `
+          <div><span class="t-prompt">ase@nmit:~$</span> <span class="t-cmd">ase-cli list --leadership</span></div>
+          <div>• <span class="t-key">Faculty Coord:</span> Deepika K M (ISE)</div>
+          <div>• <span class="t-key">President:</span> Akshat Shaurya (ISE, Yr 3)</div>
+          <div>• <span class="t-key">Vice President:</span> Sraya Dutta (CSE, Yr 3)</div>
+          <div>• <span class="t-key">Gen. Secretary:</span> Rutvi Anil Gokak (ISE, Yr 3)</div>
+          <div style="color:#38bdf8;">Total Active Roster: 63 Members across 5 Domains</div>
+          <div style="margin-top:6px;"><span class="t-prompt">ase@nmit:~$</span> <span class="t-cursor"></span></div>
+        `;
+      }
+    }
+
+    // Join Domain Pill Selection
+    function selectJoinDomain(btn) {
+      document.querySelectorAll(".domain-pill").forEach(p => p.classList.remove("selected"));
+      btn.classList.add("selected");
+      const cta = document.getElementById("join-cta-btn");
+      if (cta) cta.textContent = `Apply for ${btn.textContent} Domain ↗`;
+    }
+
+    // Render Leadership
     function renderLeadership() {
       const grid = document.getElementById("leadership-grid");
       if (!grid) return;
       grid.innerHTML = LEADERSHIP_DATA.map(person => `
-        <article class="glass-card profile-card">
+        <article class="glass-card tilt-card profile-card">
           <div class="avatar-ring">
             <div class="avatar-inner">
               ${person.photo
@@ -1203,16 +1334,14 @@
       `).join("");
     }
 
-    // Render Domain Cards with Member Photos + Fallback
+    // Render Domains
     function renderDomains(filter = "all") {
       const grid = document.getElementById("domains-grid");
       if (!grid) return;
-      const filtered = filter === "all"
-        ? DOMAINS_DATA
-        : DOMAINS_DATA.filter(d => d.id === filter);
+      const filtered = filter === "all" ? DOMAINS_DATA : DOMAINS_DATA.filter(d => d.id === filter);
 
       grid.innerHTML = filtered.map(domain => `
-        <article class="glass-card">
+        <article class="glass-card tilt-card">
           <div class="domain-card-header">
             <span class="domain-tag" style="margin-bottom:0;">${domain.title}</span>
             <span class="badge">ASE Domain</span>
@@ -1237,6 +1366,7 @@
           </div>
         </article>
       `).join("");
+      attachCardPhysics();
     }
 
     function filterDomains(domainId, btn) {
@@ -1245,7 +1375,64 @@
       renderDomains(domainId);
     }
 
-    // 1. Scroll Progress Indicator
+    // Render Gallery
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      if (!grid) return;
+      grid.innerHTML = GALLERY_DATA.map((item, idx) => `
+        <article class="glass-card tilt-card gallery-card" onclick="openLightbox(${idx})">
+          <div class="gallery-thumb">
+            <img src="${item.photo}" alt="${item.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="gallery-placeholder-icon" style="display:none;">+ Add ${item.photo}</span>
+          </div>
+          <div class="gallery-caption">
+            <h3 class="card-title" style="margin-bottom:6px;">${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openLightbox(idx) {
+      const item = GALLERY_DATA[idx];
+      document.getElementById("lightbox-title").textContent = item.title;
+      document.getElementById("lightbox-desc").textContent = item.desc;
+      document.getElementById("lightbox-media").innerHTML = `
+        <img src="${item.photo}" alt="${item.title}" style="max-height: 420px; width: 100%; object-fit: cover; border-radius: 12px;"
+             onerror="this.outerHTML='<div style=\\'padding:48px;border:1px dashed rgba(56,189,248,0.4);border-radius:12px;color:#38bdf8;font-family:monospace;\\'>Drop your photo at <strong>${item.photo}</strong> to display it here</div>';" />
+      `;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    // 3D Tilt + Cursor Spotlight Physics on Cards
+    function attachCardPhysics() {
+      document.querySelectorAll(".glass-card").forEach(card => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mouse-x", x + "px");
+          card.style.setProperty("--mouse-y", y + "px");
+
+          if (card.classList.contains("tilt-card")) {
+            const rotateY = ((x / rect.width) - 0.5) * 8;
+            const rotateX = ((y / rect.height) - 0.5) * -8;
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+          }
+        };
+        card.onmouseleave = () => {
+          if (card.classList.contains("tilt-card")) {
+            card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
+          }
+        };
+      });
+    }
+
+    // Scroll Progress
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1253,22 +1440,19 @@
       document.getElementById("scroll-progress").style.width = pct + "%";
     });
 
-    // 2. Mobile Menu Toggle
     function toggleMobileMenu() {
       document.getElementById("mobile-menu").classList.toggle("open");
     }
 
-    // 3. Multi-Page View Switching
     function switchPage(pageName) {
       document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + pageName).classList.add("active");
-
       document.querySelectorAll(".nav-link[data-target]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.target === pageName);
       });
-
       window.scrollTo({ top: 0, behavior: "smooth" });
       triggerScrollReveal();
+      attachCardPhysics();
     }
 
     function navigateToSection(pageName, sectionId) {
@@ -1279,7 +1463,6 @@
       }, 60);
     }
 
-    // 4. Toggle Extra Announcements
     function toggleExtraAnnouncements(btn) {
       const extras = document.querySelectorAll(".extra-announcement");
       const isHidden = extras[0].style.display === "none";
@@ -1287,33 +1470,22 @@
       btn.textContent = isHidden ? "Show Less" : "View All";
     }
 
-    // 5. Cursor-Tracking Radial Spotlight on Glass Cards
-    document.addEventListener("mousemove", (e) => {
-      document.querySelectorAll(".glass-card").forEach(card => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mouse-x", (e.clientX - rect.left) + "px");
-        card.style.setProperty("--mouse-y", (e.clientY - rect.top) + "px");
-      });
-    });
-
-    // 6. Scroll-Reveal Observer
     function triggerScrollReveal() {
       const reveals = document.querySelectorAll(".reveal");
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
+          if (entry.isIntersecting) entry.target.classList.add("visible");
         });
       }, { threshold: 0.12 });
-
       reveals.forEach(el => observer.observe(el));
     }
 
-    // 7. Interactive Three.js Wireframe Core + Particle Constellation
+    // Three.js Wireframe Core + Particle Constellation
     window.addEventListener("DOMContentLoaded", () => {
       renderLeadership();
       renderDomains("all");
+      renderGallery();
+      attachCardPhysics();
       triggerScrollReveal();
 
       const container = document.getElementById("hero-canvas-wrap");
@@ -1329,60 +1501,43 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         container.appendChild(renderer.domElement);
 
-        const geometry = new THREE.IcosahedronGeometry(1.9, 1);
-        const material = new THREE.MeshBasicMaterial({
-          color: 0x38bdf8,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.35
-        });
-        const core = new THREE.Mesh(geometry, material);
-        core.position.set(1.65, 0, 0);
+        const core = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.9, 1),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.32 })
+        );
+        core.position.set(1.7, 0, 0);
         scene.add(core);
 
-        const innerGeo = new THREE.OctahedronGeometry(1.05, 0);
-        const innerMat = new THREE.MeshBasicMaterial({
-          color: 0x818cf8,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.5
-        });
-        const innerCore = new THREE.Mesh(innerGeo, innerMat);
-        innerCore.position.set(1.65, 0, 0);
+        const innerCore = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.05, 0),
+          new THREE.MeshBasicMaterial({ color: 0x818cf8, wireframe: true, transparent: true, opacity: 0.5 })
+        );
+        innerCore.position.set(1.7, 0, 0);
         scene.add(innerCore);
 
-        const ringGeo = new THREE.TorusGeometry(2.55, 0.015, 8, 80);
-        const ringMat = new THREE.MeshBasicMaterial({
-          color: 0x38bdf8,
-          transparent: true,
-          opacity: 0.25
-        });
-        const ring = new THREE.Mesh(ringGeo, ringMat);
-        ring.position.set(1.65, 0, 0);
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(2.55, 0.015, 8, 80),
+          new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.25 })
+        );
+        ring.position.set(1.7, 0, 0);
         ring.rotation.x = Math.PI / 3;
         scene.add(ring);
 
-        const particleCount = 140;
+        const particleCount = 160;
         const posArray = new Float32Array(particleCount * 3);
-        for (let i = 0; i < particleCount * 3; i++) {
-          posArray[i] = (Math.random() - 0.5) * 14;
-        }
+        for (let i = 0; i < particleCount * 3; i++) posArray[i] = (Math.random() - 0.5) * 14;
         const particleGeo = new THREE.BufferGeometry();
         particleGeo.setAttribute("position", new THREE.BufferAttribute(posArray, 3));
-        const particleMat = new THREE.PointsMaterial({
-          size: 0.035,
-          color: 0x38bdf8,
-          transparent: true,
-          opacity: 0.65
-        });
-        const particles = new THREE.Points(particleGeo, particleMat);
+        const particles = new THREE.Points(
+          particleGeo,
+          new THREE.PointsMaterial({ size: 0.036, color: 0x38bdf8, transparent: true, opacity: 0.7 })
+        );
         scene.add(particles);
 
-        let targetX = 0;
-        let targetY = 0;
+        let targetX = 0, targetY = 0;
         window.addEventListener("mousemove", (e) => {
-          targetX = (e.clientX / window.innerWidth - 0.5) * 0.6;
-          targetY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+          targetX = (e.clientX / window.innerWidth - 0.5) * 0.65;
+          targetY = (e.clientY / window.innerHeight - 0.5) * 0.65;
         });
 
         function animate() {
@@ -1396,7 +1551,6 @@
 
           scene.rotation.y += (targetX - scene.rotation.y) * 0.04;
           scene.rotation.x += (targetY - scene.rotation.x) * 0.04;
-
           renderer.render(scene, camera);
         }
         animate();
